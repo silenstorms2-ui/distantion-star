@@ -1,0 +1,12 @@
+.godot/
+.import/
+.mono/
+export/
+build/
+_backup_*/
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
