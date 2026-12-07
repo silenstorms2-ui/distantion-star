@@ -1,10 +1,7 @@
 extends Node
 
-const UNIT_DIRS: Array[String] = [
-    "res://data/units/buildings",
-    "res://data/units/ground",
-    "res://data/units/space",
-]
+const GAME_MANAGER_PATH: NodePath = NodePath("/Main")
+const SAVE_PATH: String = "user://savegame.json"
 
 var _by_id: Dictionary[StringName, UnitData] = {}
 
@@ -13,7 +10,7 @@ func _ready() -> void:
 
 func reload() -> void:
     _by_id.clear()
-    for dir_path: String in UNIT_DIRS:
+    for dir_path: String in _unit_dirs():
         _scan(dir_path)
     Log.info("UnitDatabase: %d шаблонов" % _by_id.size())
 
@@ -31,6 +28,49 @@ func all_ids() -> Array[StringName]:
     ids.assign(_by_id.keys())
     ids.sort()
     return ids
+
+# Единственная точка доступа к менеджерам сцены /Main; в headless-тестах возвращает null.
+func game_manager() -> GameManager:
+    var node: Node = get_node_or_null(GAME_MANAGER_PATH)
+    if node is GameManager:
+        return node as GameManager
+    push_warning("GameManager не найден по пути %s (сцена /Main не запущена)" % GAME_MANAGER_PATH)
+    return null
+
+func turn_manager() -> TurnManager:
+    var manager: GameManager = game_manager()
+    return manager.turn_manager if manager != null else null
+
+func economy_manager() -> EconomyManager:
+    var manager: GameManager = game_manager()
+    return manager.economy_manager if manager != null else null
+
+func construction_manager() -> ConstructionManager:
+    var manager: GameManager = game_manager()
+    return manager.construction_manager if manager != null else null
+
+func fleet_manager() -> FleetManager:
+    var manager: GameManager = game_manager()
+    return manager.fleet_manager if manager != null else null
+
+func battle_manager() -> BattleManager:
+    var manager: GameManager = game_manager()
+    return manager.battle_manager if manager != null else null
+
+func save_manager() -> SaveManager:
+    var manager: GameManager = game_manager()
+    return manager.save_manager if manager != null else null
+
+func ai_manager() -> AiManager:
+    var manager: GameManager = game_manager()
+    return manager.ai_manager if manager != null else null
+
+func _unit_dirs() -> Array[String]:
+    return [
+        "res://data/units/buildings",
+        "res://data/units/ground",
+        "res://data/units/space",
+    ]
 
 func _scan(dir_path: String) -> void:
     var dir: DirAccess = DirAccess.open(dir_path)

@@ -1,4 +1,4 @@
-﻿class_name SquadronCombatResolver
+class_name SquadronCombatResolver
 
 static func resolve_squadron_damage(targets: Array, attackers: Array) -> void:
     var current_target_index = 0
