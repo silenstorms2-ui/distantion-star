@@ -1,8 +1,6 @@
 class_name GameConstants
 extends RefCounted
-# game_constants.gd — добавить:
-const TACTICAL_FIELD_SIZE: float = 24.0
-const TACTICAL_DEPLOY_ZONE_WIDTH: float = 4.0
+
 const INVALID_ID: int = -1
 const SAVE_VERSION: int = 1
 const POPULATION_VIABLE_MIN: int = 100
@@ -27,9 +25,5 @@ const PLANET_RESERVE_BASE: int = 500
 const DISTANCE_FACTOR: float = 0.1
 const TURNS_NEVER_DEPLETED: int = -1
 const SHIELD_OVERKILL_REQUIRED: int = 1
-# unit_database.gd — добавить (нужно для тестов/демо без .tres):
-func register(data: UnitData) -> void:
-    if data == null or data.unit_id == &"":
-        Log.warn("UnitDatabase.register: пустой шаблон")
-        return
-    _by_id[data.unit_id] = data
+const TACTICAL_FIELD_SIZE: float = 24.0
+const TACTICAL_DEPLOY_ZONE_WIDTH: float = 4.0

@@ -1,13 +1,13 @@
 [gd_scene load_steps=9 format=3]
 
-[ext_resource type="Script" path="res://scripts/managers/game_manager.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/managers/turn_manager.gd" id="2"]
-[ext_resource type="Script" path="res://scripts/managers/economy_manager.gd" id="3"]
-[ext_resource type="Script" path="res://scripts/managers/construction_manager.gd" id="4"]
-[ext_resource type="Script" path="res://scripts/managers/fleet_manager.gd" id="5"]
-[ext_resource type="Script" path="res://scripts/managers/battle_manager.gd" id="6"]
-[ext_resource type="Script" path="res://scripts/managers/save_manager.gd" id="7"]
-[ext_resource type="Script" path="res://scripts/managers/ai_manager.gd" id="8"]
+[ext_resource type="Script" path="res://scripts/core/managers/game_manager.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/core/managers/turn_manager.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/core/managers/economy_manager.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/core/managers/construction_manager.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/core/managers/fleet_manager.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/core/managers/battle_manager.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/core/managers/save_manager.gd" id="7"]
+[ext_resource type="Script" path="res://scripts/core/managers/ai_manager.gd" id="8"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1")

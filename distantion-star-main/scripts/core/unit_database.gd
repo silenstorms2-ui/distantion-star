@@ -29,6 +29,12 @@ func all_ids() -> Array[StringName]:
     ids.sort()
     return ids
 
+func register(data: UnitData) -> void:
+    if data == null or data.unit_id == &"":
+        Log.warn("UnitDatabase.register: пустой шаблон")
+        return
+    _by_id[data.unit_id] = data
+
 # Единственная точка доступа к менеджерам сцены /Main; в headless-тестах возвращает null.
 func game_manager() -> GameManager:
     var node: Node = get_node_or_null(GAME_MANAGER_PATH)
