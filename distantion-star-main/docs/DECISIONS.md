@@ -10,3 +10,4 @@
 - Все скрипты консолидированы в scripts/core/{data,logic,managers,view}; боевой UI — scripts/ui/battle.
 - main.tscn ext_resource обновлены на res://scripts/core/managers/*.gd.
 - UI-сироты (main_menu/galaxy_map/colony_panel) удалены до перестройки сцен.
+- Оптимизация промтов README, AI_CONTEXT, AI_CODING_RULES
